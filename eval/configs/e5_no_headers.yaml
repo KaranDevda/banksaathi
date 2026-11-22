@@ -1,0 +1,5 @@
+name: e5_no_headers
+use_rewrite: true
+use_keyword: true
+use_rerank: true
+chunker: heading_500_75_nohdr   # run: make index ARGS="--chunker heading_500_75_nohdr" first

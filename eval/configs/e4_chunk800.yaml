@@ -1,0 +1,5 @@
+name: e4_chunk800
+use_rewrite: true
+use_keyword: true
+use_rerank: true
+chunker: heading_800_75

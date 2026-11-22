@@ -1,0 +1,5 @@
+name: e2_rerank
+use_rewrite: false
+use_keyword: true
+use_rerank: true
+chunker: heading_500_75

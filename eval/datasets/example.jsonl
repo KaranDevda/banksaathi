@@ -1,0 +1,2 @@
+{"id": "ex001", "question": "What documents are required for KYC?", "language": "en", "category": "kyc", "answerable": true, "expected_answer": "Officially valid documents such as Aadhaar, passport...", "gold_doc_ids": [], "gold_evidence": ["REPLACE WITH A SENTENCE COPIED FROM YOUR SOURCE"], "difficulty": "easy", "verified": false}
+{"id": "ex002", "question": "Which bank has the best FD rate this month?", "language": "en", "category": "offtopic", "answerable": false, "expected_answer": "NOT_COVERED", "gold_evidence": [], "difficulty": "easy", "verified": false}

@@ -1,0 +1,5 @@
+name: e4_chunk300
+use_rewrite: true
+use_keyword: true
+use_rerank: true
+chunker: heading_300_50   # run: make index ARGS="--chunker heading_300_50" first

@@ -1,0 +1,33 @@
+# Manifest of sources. Every URL below was fetched and checked on 2026-11-22 (real content, not an error page).
+# Fields: url, type (html|pdf), language (en|hi), category, source, follow_links (bool), link_prefix,
+#         path (optional: local file under repo root for pages that block bots; url is still the official source)
+#
+# NOT included on purpose:
+#  - npci.org.in : robots.txt says "User-agent: * / Disallow: /" (only Googlebot allowed) -> we do not crawl it.
+#    UPI dispute rules still reach the index through RBI's own pages. You may copy NPCI text manually only if
+#    NPCI's terms allow it.
+#  - rbidocs.rbi.org.in : serves a bot-challenge page. Download those PDFs in your browser into data/manual/
+#    and uncomment the `path:` entries at the bottom.
+sources:
+  # ---- DICGC (deposit insurance) ----
+  - {title: "DICGC – Deposit Insurance FAQs", url: "https://www.dicgc.org.in/FAQs", type: html, language: en, category: deposit_insurance, source: dicgc}
+  - {title: "DICGC – A Guide to Deposit Insurance", url: "https://www.dicgc.org.in/guide-to-deposit-insurance", type: html, language: en, category: deposit_insurance, source: dicgc}
+  - {title: "DICGC – Information Leaflet 2024-25", url: "https://www.dicgc.org.in/sites/default/files/2025-10/dicgc-informationleaflet-2024-25-eng.pdf", type: pdf, language: en, category: deposit_insurance, source: dicgc}
+  # ---- RBI KYC ----
+  - {title: "RBI – FAQs on Master Direction on KYC (June 2025)", url: "https://www.rbi.org.in/commonman/english/Scripts/FAQs.aspx?Id=3782", type: html, language: en, category: kyc, source: rbi}
+  - {title: "RBI – केवाईसी संबंधी अक्सर पूछे जाने वाले प्रश्न (जून 2025)", url: "https://www.rbi.org.in/commonman/Hindi/scripts/FAQs.aspx?Id=3782", type: html, language: hi, category: kyc, source: rbi}
+  - {title: "RBI – FAQs on Master Direction on KYC (June 2025, PDF)", url: "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/KYC09062025.pdf", type: pdf, language: en, category: kyc, source: rbi}
+  # ---- RBI Integrated Ombudsman Scheme (2026 scheme replaced 2021 on 1 Jul 2026; both kept, dated) ----
+  - {title: "RBI – Integrated Ombudsman Scheme FAQs", url: "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=3407", type: html, language: en, category: ombudsman, source: rbi}
+  - {title: "RBI – Integrated Ombudsman Scheme 2026 FAQs (PDF)", url: "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf", type: pdf, language: en, category: ombudsman, source: rbi}
+  - {title: "RBI – Integrated Ombudsman Scheme 2021 press release", url: "https://www.rbi.org.in/commonman/Upload/English/PressRelease/PDFs/PR1184ENG121121.pdf", type: pdf, language: en, category: ombudsman, source: rbi}
+  # ---- RBI customer protection / digital payments ----
+  - {title: "RBI – FAQs on Prepaid Payment Instruments (PPIs)", url: "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=2812", type: html, language: en, category: digital_payments, source: rbi}
+  - {title: "RBI – FAQs on Card Transactions", url: "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=1498", type: html, language: en, category: cards, source: rbi}
+  - {title: "RBI – Charter of Customer Rights (press release)", url: "https://www.rbi.org.in/commonman/english/scripts/PressReleases.aspx?Id=1507", type: html, language: en, category: customer_rights, source: rbi}
+  - {title: "RBI – FAQs (Id 126)", url: "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=126", type: html, language: en, category: general, source: rbi}
+  # ---- Hindi pages (add more from https://www.rbi.org.in/commonman/Hindi/scripts/faqs.aspx) ----
+  - {title: "RBI – अक्सर पूछे जाने वाले प्रश्न (Id 1105)", url: "https://www.rbi.org.in/commonman/hindi/Scripts/FAQs.aspx?Id=1105", type: html, language: hi, category: general, source: rbi}
+  # ---- Manual downloads (bot-blocked). Save PDF to the path, then uncomment. ----
+  - {url: "https://rbidocs.rbi.org.in/rdocs/content/pdfs/CCSR03122014_1.pdf", path: "data/manual/charter_of_customer_rights.pdf", type: pdf, language: en, category: customer_rights, source: rbi}
+  - {url: "https://rbidocs.rbi.org.in/rdocs/content/pdfs/RBIOS2021_121121.pdf", path: "data/manual/rbios_2021.pdf", type: pdf, language: en, category: ombudsman, source: rbi}

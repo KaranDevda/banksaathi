@@ -1,0 +1,5 @@
+name: e0_vector
+use_rewrite: false
+use_keyword: false
+use_rerank: false
+chunker: heading_500_75

@@ -1,0 +1,22 @@
+name: eval-smoke (manual, free-tier rate limits)
+on: workflow_dispatch
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_USER: banksaathi, POSTGRES_PASSWORD: banksaathi, POSTGRES_DB: banksaathi}
+        ports: ["5432:5432"]
+    env:
+      LLM_PROVIDER: groq
+      LLM_MODEL: llama-3.3-70b-versatile
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      DATABASE_URL: postgresql://banksaathi:banksaathi@localhost:5432/banksaathi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e "backend[dev,ml]" pyyaml
+      - run: cd backend && python scripts/migrate.py && python -m app.ingest.run --limit 3 && python -m app.index.indexer
+      - run: cd backend && python ../eval/run_eval.py --config ../eval/configs/e3_rewrite.yaml --dataset ../eval/datasets/golden_v1_dev.jsonl --limit 10

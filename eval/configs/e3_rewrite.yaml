@@ -1,0 +1,5 @@
+name: e3_rewrite
+use_rewrite: true
+use_keyword: true
+use_rerank: true
+chunker: heading_500_75

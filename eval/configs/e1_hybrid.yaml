@@ -1,0 +1,5 @@
+name: e1_hybrid
+use_rewrite: false
+use_keyword: true
+use_rerank: false
+chunker: heading_500_75
